@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { useRef, useState } from "react";
-import { Logo3D } from "./Logo3D";
+import { Logo } from "./Logo";
 import { CharacterReveal } from "./CharacterReveal";
 
 const steps = [
@@ -21,7 +21,7 @@ const steps = [
 ];
 
 const loopPath =
-  "M500 122 C670 122 820 250 820 320 C820 430 710 520 592 536 C538 543 518 578 500 578 C482 578 462 543 408 536 C290 520 180 430 180 320 C180 250 330 122 500 122 Z";
+  "M500 110 A210 210 0 1 1 499.9 110 Z";
 
 function getCirclePosition(index: number, total: number) {
   const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
@@ -157,6 +157,8 @@ export function LoopSection() {
   const beamOpacity = useTransform(scrollYProgress, [0, 0.2, 0.65, 1], [0.18, 0.34, 0.42, 0.16]);
   const beamRotate = useTransform(scrollYProgress, [0, 1], [-8, 11]);
   const ambientScale = useTransform(scrollYProgress, [0, 0.4, 0.82, 1], [0.84, 1, 1.12, 0.94]);
+  const centerLogoY = useTransform(floatingY, (value) => value - 18);
+  const centerLogoScale = useTransform(portalScale, (value) => value * 0.82);
 
   useMotionValueEvent(activeStep, "change", (latest) => {
     const nextIndex = Math.max(0, Math.min(steps.length - 1, Math.round(latest)));
@@ -206,7 +208,7 @@ export function LoopSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6 }}
-            className="absolute left-0 right-0 top-12 text-center md:top-20"
+            className="absolute left-0 right-0 top-12 text-center md:top-16"
           >
             <motion.p className="text-label mb-3 text-[#6f625a]">THE GROWTH LOOP</motion.p>
             <h2 className="font-display text-[clamp(3rem,7vw,6.8rem)] font-bold leading-[0.88] tracking-[-0.07em] text-[#211713]">
@@ -216,29 +218,7 @@ export function LoopSection() {
             </h2>
           </motion.div>
 
-          <motion.div className="relative z-20 mb-10" style={{ y: floatingY, scale: portalScale }}>
-            <motion.div
-              className="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-              style={{
-                opacity: portalAura,
-                background:
-                  "radial-gradient(circle, rgba(238,43,58,0.28), rgba(238,43,58,0.1) 42%, transparent 74%)",
-              }}
-            />
-            <motion.div
-              animate={{ scale: [1, 1.08, 1], rotateZ: [0, 3.5, 0, -3.5, 0] }}
-              transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <Logo3D width={320} autoRotate={true} />
-            </motion.div>
-            <motion.div
-              className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ee2b3a]/12"
-              animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.12, 0.32, 0.12] }}
-              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.div>
-
-          <div className="relative flex h-[30rem] w-full max-w-[92rem] items-center justify-center md:h-[34rem]">
+          <div className="relative mt-20 flex h-[30rem] w-full max-w-[92rem] items-center justify-center md:mt-24 md:h-[34rem]">
             <motion.div
               className="pointer-events-none absolute left-[14%] top-[12%] h-24 w-24 rounded-full border border-white/50"
               animate={{ y: [0, -14, 0], opacity: [0.22, 0.48, 0.22] }}
@@ -313,6 +293,32 @@ export function LoopSection() {
                   transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
                 />
               </svg>
+            </motion.div>
+
+            <motion.div
+              className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
+              style={{ x: -34, y: centerLogoY, scale: centerLogoScale }}
+            >
+              <motion.div
+                className="absolute left-1/2 top-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+                style={{
+                  opacity: portalAura,
+                  background:
+                    "radial-gradient(circle, rgba(238,43,58,0.28), rgba(238,43,58,0.1) 42%, transparent 74%)",
+                }}
+              />
+              <motion.div
+                animate={{ scale: [1, 1.08, 1], rotateZ: [0, 3.5, 0, -3.5, 0] }}
+                transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+                className="relative"
+              >
+                <Logo width={168} variant="hero" className="drop-shadow-[0_20px_30px_rgba(86,24,18,0.22)]" />
+              </motion.div>
+              <motion.div
+                className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ee2b3a]/12"
+                animate={{ scale: [0.9, 1.12, 0.9], opacity: [0.12, 0.32, 0.12] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+              />
             </motion.div>
 
             <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-0" viewBox="0 0 1000 640" aria-hidden="true">

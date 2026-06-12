@@ -40,9 +40,6 @@ export function TheMark() {
   const impactRotate = useTransform(scrollYProgress, [0.76, 0.9, 1], [0, 3, -6]);
   const shakeX = useTransform(scrollYProgress, [0.8, 0.845, 0.89, 0.94, 1], [0, -12, 10, -4, 0]);
   const shakeY = useTransform(scrollYProgress, [0.8, 0.84, 0.88, 0.92, 1], [0, 8, -7, 3, 0]);
-  const previewOpacity = useTransform(scrollYProgress, [0.84, 0.92, 1], [0, 0.92, 1]);
-  const previewY = useTransform(scrollYProgress, [0.84, 0.92, 1], [90, 0, -8]);
-  const previewScale = useTransform(scrollYProgress, [0.84, 0.92, 1], [0.82, 1, 1.02]);
 
   // Circle positions for orbital effect
   const orbits = [
@@ -102,19 +99,19 @@ export function TheMark() {
             style={{
               opacity: contentOpacity,
             }}
-            className="absolute inset-0 bg-gradient-to-b from-orange-500/15 via-transparent to-red-500/15 blur-3xl pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-b from-[#d97745]/14 via-transparent to-[#ee2b3a]/10 blur-3xl pointer-events-none"
           />
 
           {/* Animated orbital circles */}
           {orbits.map((orbit, idx) => (
             <motion.div
               key={idx}
-              className="absolute rounded-full border-2 border-dashed border-orange-500/40 shadow-xl"
+              className="absolute rounded-full border-2 border-dashed border-[#d97745]/42 shadow-xl"
               style={{
                 width: orbit.size,
                 height: orbit.size,
                 rotate: [circle1Rotation, circle2Rotation, circle3Rotation][idx],
-                boxShadow: "0 0 30px rgba(255, 140, 66, 0.1)",
+                boxShadow: "0 0 30px rgba(217, 119, 69, 0.1)",
               }}
             >
               {/* Dots on the circle */}
@@ -126,7 +123,7 @@ export function TheMark() {
                 return (
                   <motion.div
                     key={angle}
-                    className="absolute w-2 h-2 rounded-full bg-orange-500 shadow-md"
+                    className="absolute h-2 w-2 rounded-full bg-[#e67b3f] shadow-md"
                     style={{
                       left: `calc(50% + ${x}px - 4px)`,
                       top: `calc(50% + ${y}px - 4px)`,
@@ -134,9 +131,9 @@ export function TheMark() {
                     }}
                     animate={{
                       boxShadow: [
-                        "0 0 4px rgba(255, 140, 66, 0.3)",
-                        "0 0 14px rgba(255, 140, 66, 0.8)",
-                        "0 0 4px rgba(255, 140, 66, 0.3)",
+                        "0 0 4px rgba(230, 123, 63, 0.3)",
+                        "0 0 14px rgba(230, 123, 63, 0.72)",
+                        "0 0 4px rgba(230, 123, 63, 0.3)",
                       ],
                     }}
                     transition={{
@@ -161,12 +158,12 @@ export function TheMark() {
           >
             {/* Top label */}
             <motion.p
-              className="text-sm tracking-widest text-orange-400 mb-8 font-bold drop-shadow-lg"
+              className="mb-8 text-sm font-bold tracking-widest text-[#d56f3c] drop-shadow-lg"
               animate={{
                 textShadow: [
-                  "0 0 10px rgba(255, 140, 66, 0)",
-                  "0 0 25px rgba(255, 140, 66, 0.7)",
-                  "0 0 10px rgba(255, 140, 66, 0)",
+                  "0 0 10px rgba(217, 119, 69, 0)",
+                  "0 0 25px rgba(217, 119, 69, 0.42)",
+                  "0 0 10px rgba(217, 119, 69, 0)",
                 ],
               }}
               transition={{
@@ -192,11 +189,11 @@ export function TheMark() {
 
             {/* Description */}
             <motion.p
-              className="text-sm text-gray-300 max-w-md mx-auto leading-relaxed drop-shadow-lg"
+              className="mx-auto max-w-md text-sm leading-relaxed text-[#6a5b52] drop-shadow-lg"
               animate={{
                 textShadow: [
                   "0 0 8px rgba(255, 255, 255, 0)",
-                  "0 0 16px rgba(255, 255, 255, 0.4)",
+                  "0 0 16px rgba(255, 255, 255, 0.22)",
                   "0 0 8px rgba(255, 255, 255, 0)",
                 ],
               }}
@@ -213,7 +210,7 @@ export function TheMark() {
             {[...Array(6)].map((_, i) => (
               <motion.div
                 key={i}
-                className="absolute w-1.5 h-1.5 bg-orange-400 rounded-full shadow-md"
+                className="absolute h-1.5 w-1.5 rounded-full bg-[#d56f3c] shadow-md"
                 style={{
                   left: `calc(50% + ${Math.cos((i / 6) * Math.PI * 2) * 100}px - 3px)`,
                   top: `calc(50% + ${Math.sin((i / 6) * Math.PI * 2) * 100}px - 3px)`,
@@ -223,9 +220,9 @@ export function TheMark() {
                   y: [0, -16, 0],
                   x: [0, -12, 0],
                   boxShadow: [
-                    "0 0 4px rgba(255, 140, 66, 0.4)",
-                    "0 0 12px rgba(255, 140, 66, 0.8)",
-                    "0 0 4px rgba(255, 140, 66, 0.4)",
+                    "0 0 4px rgba(217, 119, 69, 0.32)",
+                    "0 0 12px rgba(217, 119, 69, 0.62)",
+                    "0 0 4px rgba(217, 119, 69, 0.32)",
                   ],
                 }}
                 transition={{
@@ -271,7 +268,7 @@ export function TheMark() {
               opacity: portalOpacity,
               scale: portalScale,
             }}
-            className="absolute bottom-16 w-56 h-2 bg-gradient-to-r from-orange-500 via-red-500 to-purple-600 rounded-full blur-lg shadow-2xl"
+            className="absolute bottom-16 h-2 w-56 rounded-full bg-gradient-to-r from-[#d97745] via-[#ee2b3a] to-[#c05f39] blur-lg shadow-2xl"
           />
 
           {/* Side glow effect */}
@@ -279,7 +276,7 @@ export function TheMark() {
             style={{
               opacity: contentOpacity,
             }}
-            className="absolute inset-0 bg-gradient-to-r from-orange-500/8 via-transparent to-red-500/8 pointer-events-none rounded-full"
+            className="absolute inset-0 rounded-full bg-gradient-to-r from-[#d97745]/8 via-transparent to-[#ee2b3a]/8 pointer-events-none"
           />
         </motion.div>
 
@@ -288,26 +285,6 @@ export function TheMark() {
           style={{ opacity: flashOpacity }}
         />
 
-        <motion.div
-          className="pointer-events-none absolute bottom-10 left-1/2 z-40 w-[min(92vw,900px)] -translate-x-1/2"
-          style={{ opacity: previewOpacity, y: previewY, scale: previewScale }}
-        >
-          <div className="rounded-[2rem] border border-[#211713]/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.78),rgba(255,248,239,0.94))] px-8 py-7 shadow-[0_28px_90px_rgba(91,56,40,0.14)] backdrop-blur-xl md:px-10 md:py-9">
-            <div className="flex flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#ee7b2c]">Next / Contact</p>
-                <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.8rem)] font-bold leading-[0.9] tracking-[-0.05em] text-[#211713]">
-                  Let&apos;s build
-                  <br />
-                  something remarkable.
-                </h3>
-              </div>
-              <p className="max-w-sm text-sm leading-7 text-[#5f5048] md:text-base">
-                Strategy, identity, systems, and execution aligned in one sharp handoff.
-              </p>
-            </div>
-          </div>
-        </motion.div>
       </motion.div>
     </section>
   );

@@ -113,20 +113,20 @@ export function SelectedWork() {
                 viewport={{ once: true, amount: 0.24 }}
                 transition={{ duration: 0.65, delay: idx * 0.08, ease: SMOOTH_EASE }}
                 whileHover={{ y: -16, rotate: cardRotations[idx] * 0.4, scale: 1.02 }}
-                className="group relative min-h-[29rem] origin-bottom overflow-hidden border border-[#f8efde]/72 bg-[linear-gradient(180deg,rgba(19,16,15,0.98),rgba(27,20,18,0.96))] px-6 pb-8 pt-7 shadow-[0_28px_70px_rgba(0,0,0,0.26)]"
+                className="group relative min-h-[29rem] origin-bottom overflow-hidden border border-white/80 bg-[linear-gradient(180deg,rgba(255,250,244,0.95),rgba(247,233,223,0.92))] px-6 pb-8 pt-7 shadow-[0_28px_70px_rgba(96,64,46,0.14)] backdrop-blur-sm"
                 style={{ rotate: `${cardRotations[idx]}deg` }}
               >
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(248,239,222,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(248,239,222,0.015)_1px,transparent_1px)] bg-[size:44px_44px] opacity-30" />
+                <div className="absolute inset-0 bg-[linear-gradient(rgba(33,23,19,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(33,23,19,0.03)_1px,transparent_1px)] bg-[size:44px_44px] opacity-30" />
                 <div
                   className="absolute inset-x-[18%] top-[18%] h-40 rounded-full blur-3xl transition-transform duration-500 group-hover:scale-110"
                   style={{ background: `radial-gradient(circle, ${project.glow} 0%, transparent 68%)` }}
                 />
-                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(248,239,222,0.7),transparent)] opacity-60" />
-                <div className="absolute inset-y-0 right-0 w-px bg-[linear-gradient(180deg,transparent,rgba(248,239,222,0.35),transparent)] opacity-60" />
+                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.92),transparent)] opacity-80" />
+                <div className="absolute inset-y-0 right-0 w-px bg-[linear-gradient(180deg,transparent,rgba(255,255,255,0.6),transparent)] opacity-70" />
 
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="flex items-start justify-between">
-                    <span className="text-xl font-bold tracking-[0.16em] text-[#fff7e7]">{project.number}</span>
+                    <span className="text-xl font-bold tracking-[0.16em] text-[#2a1712]">{project.number}</span>
                     <span
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: project.accent, boxShadow: `0 0 18px ${project.accent}` }}
@@ -151,11 +151,11 @@ export function SelectedWork() {
                   </motion.div>
 
                   <div className="mt-auto">
-                    <h3 className="font-display text-[clamp(2rem,2.2vw,2.75rem)] font-bold leading-[0.94] tracking-[-0.05em] text-[#fff7e7]">
+                    <h3 className="font-display text-[clamp(2rem,2.2vw,2.75rem)] font-bold leading-[0.94] tracking-[-0.05em] text-[#211713]">
                       {project.title}
                     </h3>
-                    <p className="mt-4 text-[1.02rem] leading-8 text-[#f8efde]/86">{project.category}</p>
-                    <p className="mt-3 max-w-[26ch] text-sm leading-7 text-[#f8efde]/56 md:text-[0.98rem]">
+                    <p className="mt-4 text-[1.02rem] leading-8 text-[#4f433c]">{project.category}</p>
+                    <p className="mt-3 max-w-[26ch] text-sm leading-7 text-[#6a5b52] md:text-[0.98rem]">
                       {project.description}
                     </p>
                   </div>

@@ -23,9 +23,9 @@ export function PhoneRevealSection() {
     scrollYProgress,
     [0, 0.45, 1],
     [
-      "linear-gradient(180deg, #fff8ef 0%, #fff2e4 100%)",
-      "linear-gradient(180deg, #fff5ea 0%, #f7e8db 100%)",
-      "linear-gradient(180deg, #fef5ec 0%, #fff8ef 100%)",
+      "linear-gradient(180deg, #fff8ef 0%, #fff7ee 100%)",
+      "linear-gradient(180deg, #fff8ef 0%, #fff5eb 100%)",
+      "linear-gradient(180deg, #fff7ee 0%, #fff8ef 100%)",
     ]
   );
   const portalScale = useTransform(scrollYProgress, [0, 0.16, 0.34], [0.58, 1, 5.2]);
@@ -59,17 +59,17 @@ export function PhoneRevealSection() {
       >
         <div className="absolute inset-0 bg-[linear-gradient(rgba(33,23,19,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(33,23,19,0.03)_1px,transparent_1px)] bg-[size:72px_72px]" />
         <div className="animate-drift-grid absolute inset-0 bg-[linear-gradient(rgba(33,23,19,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(33,23,19,0.015)_1px,transparent_1px)] bg-[size:36px_36px] opacity-40" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_58%_42%,rgba(238,43,58,0.12),transparent_18%),radial-gradient(circle_at_18%_18%,rgba(255,140,58,0.12),transparent_22%),radial-gradient(circle_at_82%_84%,rgba(209,158,114,0.16),transparent_24%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_58%_42%,rgba(238,43,58,0.07),transparent_18%),radial-gradient(circle_at_18%_18%,rgba(255,140,58,0.06),transparent_22%),radial-gradient(circle_at_82%_84%,rgba(209,158,114,0.08),transparent_24%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#fff8ef] to-transparent" />
         <motion.div
           className="pointer-events-none absolute left-[34%] top-[18%] h-[28rem] w-[28rem] rounded-full blur-3xl"
-          style={{ opacity: ambientBlobOpacity, scale: ambientBlobScale, background: "radial-gradient(circle, rgba(238,43,58,0.16), rgba(255,198,166,0.08) 42%, transparent 72%)" }}
+          style={{ opacity: ambientBlobOpacity, scale: ambientBlobScale, background: "radial-gradient(circle, rgba(238,43,58,0.1), rgba(255,198,166,0.05) 42%, transparent 72%)" }}
         />
         <motion.div
           className="pointer-events-none absolute right-[16%] top-[26%] h-[22rem] w-[22rem] rounded-full blur-3xl"
           animate={{ y: [0, 24, 0], scale: [1, 1.08, 1] }}
           transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}
-          style={{ background: "radial-gradient(circle, rgba(255,255,255,0.34), rgba(255,221,204,0.08) 46%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(255,255,255,0.24), rgba(255,221,204,0.05) 46%, transparent 70%)" }}
         />
         <motion.div
           className="pointer-events-none absolute inset-y-[14%] left-1/2 z-0 hidden w-[58vw] -translate-x-1/2 items-center justify-center lg:flex"
@@ -79,22 +79,25 @@ export function PhoneRevealSection() {
         </motion.div>
 
         <motion.div
-          className="absolute left-1/2 top-1/2 z-10 h-[32vh] w-[32vh] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.2vh] border-[#d3a06e] bg-[#efc18c] shadow-[0_30px_90px_rgba(76,45,24,0.22)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[34vh] w-[34vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ opacity: portalOpacity, scale: portalScale, rotate: portalRotate }}
         >
+          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(255,232,209,0.72),rgba(247,194,146,0.28)_42%,rgba(238,43,58,0.08)_68%,transparent_76%)] blur-[8px]" />
           <motion.div
-            className="absolute inset-[-10%] rounded-full border border-[#f5c99d]/55"
-            animate={{ scale: [0.94, 1.08, 0.94], opacity: [0.18, 0.36, 0.18] }}
+            className="absolute inset-[8%] rounded-full border border-[#d8a779]/42"
+            animate={{ scale: [0.96, 1.04, 0.96], opacity: [0.18, 0.3, 0.18] }}
             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute inset-[-22%] rounded-full border border-[#efb37b]/18"
-            animate={{ scale: [0.88, 1.12, 0.88], opacity: [0.1, 0.2, 0.1] }}
+            className="absolute inset-[-4%] rounded-full border border-[#efb37b]/16"
+            animate={{ scale: [0.9, 1.08, 0.9], opacity: [0.08, 0.16, 0.08] }}
             transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
           />
-          <div className="absolute inset-[20%] flex items-center justify-center rounded-full bg-[#fff8ef]/50">
-            <Logo width={150} variant="hero" />
-          </div>
+          <motion.div
+            className="absolute inset-[24%] rounded-full border border-white/28"
+            animate={{ scale: [0.98, 1.05, 0.98], opacity: [0.12, 0.22, 0.12] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+          />
         </motion.div>
 
         <motion.div

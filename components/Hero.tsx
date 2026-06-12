@@ -34,16 +34,15 @@ export function Hero() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY, prefersReducedMotion]);
 
-  const logoOpacity = useTransform(scrollYProgress, [0, 0.3, 0.6], [1, 1, 0]);
-  const logoScale = useTransform(scrollYProgress, [0, 0.3, 0.6], [1, 0.8, 0.4]);
-  const logoZ = useTransform(scrollYProgress, [0, 0.6], [0, 400]);
-  const logoRotateX = useTransform(scrollYProgress, [0, 0.4], [0, 15]);
   const portalScale = useTransform(scrollYProgress, [0, 0.25, 0.7, 1], [0.82, 1, 1.08, 0.92]);
   const portalOpacity = useTransform(scrollYProgress, [0, 0.08, 0.78, 1], [0.2, 1, 1, 0.24]);
   const portalRotateX = useTransform(scrollYProgress, [0, 0.15, 0.8, 1], [22, 0, 0, 16]);
   const indicatorOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
   const haloOpacity = useTransform(scrollYProgress, [0, 0.2, 0.55], [0.35, 0.55, 0]);
   const haloScale = useTransform(scrollYProgress, [0, 0.6], [0.9, 1.18]);
+  const logoWrapperOpacity = useTransform(scrollYProgress, [0, 0.2, 0.72, 1], [0.58, 0.74, 0.74, 0.28]);
+  const logoWrapperScale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.96, 1.08, 1.24, 1.36]);
+  const logoWrapperRotateX = useTransform(scrollYProgress, [0, 0.45, 1], [2, 8, 12]);
 
   return (
     <section id="top" ref={ref} className="relative h-[250vh]">
@@ -113,14 +112,13 @@ export function Hero() {
         </motion.div>
 
         <div ref={containerRef} className="relative z-20 h-full w-full overflow-hidden">
-          <motion.div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20" style={{ opacity: useTransform(logoOpacity, (value) => value * 0.72) }}>
+          <motion.div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20" style={{ opacity: logoWrapperOpacity }}>
             <motion.div
               style={{ 
-                scale: useTransform(scrollYProgress, [0, 0.4], [0.94, 1.42]),
-                rotateX: logoRotateX, 
-                z: logoZ, 
-                x: useTransform(smoothMouseX, (value) => value * 0.62 + 320),
-                y: useTransform(smoothMouseY, (value) => value * 0.58 + 26),
+                scale: logoWrapperScale,
+                rotateX: logoWrapperRotateX,
+                x: useTransform(smoothMouseX, (value) => value * 0.34 + 296),
+                y: useTransform(smoothMouseY, (value) => value * 0.34 + 22),
               }}
               className="relative hidden transform-gpu group pointer-events-auto lg:block"
             >

@@ -40,10 +40,10 @@ export function OryzoInspiredSection() {
     ],
   );
 
-  const objectX = useTransform(scrollYProgress, [0, 0.22, 0.52, 0.78, 1], ["6vw", "10vw", "13vw", "18vw", "20vw"]);
-  const objectY = useTransform(scrollYProgress, [0, 0.2, 0.48, 0.74, 1], ["9vh", "4vh", "2vh", "0vh", "-3vh"]);
-  const objectScale = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.78, 1], [1.14, 1.02, 1.12, 1.2, 0.98]);
-  const objectRotate = useTransform(scrollYProgress, [0, 0.32, 0.58, 0.85, 1], [0, 36, 6, -4, 0]);
+  const objectX = useTransform(scrollYProgress, [0, 0.22, 0.52, 0.78, 1], ["1vw", "-2vw", "-4vw", "-2vw", "-1vw"]);
+  const objectY = useTransform(scrollYProgress, [0, 0.2, 0.48, 0.74, 1], ["12vh", "6vh", "1vh", "-1vh", "0vh"]);
+  const objectScale = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.78, 1], [1.08, 1.02, 1.14, 1.22, 1.04]);
+  const objectRotate = useTransform(scrollYProgress, [0, 0.32, 0.58, 0.85, 1], [-8, 12, 0, -8, 0]);
   const frameScale = useTransform(scrollYProgress, [0, 0.28, 0.62, 1], [0.92, 1.04, 1.06, 0.94]);
   const frameOpacity = useTransform(scrollYProgress, [0, 0.08, 0.92, 1], [0, 1, 1, 0.72]);
   const introOpacity = useTransform(scrollYProgress, [0, 0.12, 0.24], [1, 1, 0]);

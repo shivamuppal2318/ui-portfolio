@@ -139,20 +139,20 @@ export function Services() {
                 viewport={{ once: true, amount: 0.22 }}
                 transition={{ duration: 0.65, delay: idx * 0.08, ease: SMOOTH_EASE }}
                 whileHover={{ y: -16, rotate: cardRotations[idx] * 0.4, scale: 1.02 }}
-                className="group relative min-h-[29rem] origin-bottom overflow-hidden border border-[#f8efde]/72 bg-[linear-gradient(180deg,rgba(19,16,15,0.98),rgba(27,20,18,0.96))] px-6 pb-8 pt-7 shadow-[0_28px_70px_rgba(0,0,0,0.26)]"
+                className="group relative min-h-[29rem] origin-bottom overflow-hidden border border-white/80 bg-[linear-gradient(180deg,rgba(255,250,244,0.95),rgba(247,233,223,0.92))] px-6 pb-8 pt-7 shadow-[0_28px_70px_rgba(96,64,46,0.14)] backdrop-blur-sm"
                 style={{ rotate: `${cardRotations[idx]}deg` }}
               >
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(248,239,222,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(248,239,222,0.015)_1px,transparent_1px)] bg-[size:44px_44px] opacity-30" />
+                <div className="absolute inset-0 bg-[linear-gradient(rgba(33,23,19,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(33,23,19,0.03)_1px,transparent_1px)] bg-[size:44px_44px] opacity-30" />
                 <div
                   className="absolute inset-x-[16%] top-[16%] h-36 rounded-full blur-3xl transition-transform duration-500 group-hover:scale-110"
                   style={{ background: `radial-gradient(circle, ${service.glow} 0%, transparent 68%)` }}
                 />
-                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(248,239,222,0.7),transparent)] opacity-60" />
-                <div className="absolute inset-y-0 right-0 w-px bg-[linear-gradient(180deg,transparent,rgba(248,239,222,0.35),transparent)] opacity-60" />
+                <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.92),transparent)] opacity-80" />
+                <div className="absolute inset-y-0 right-0 w-px bg-[linear-gradient(180deg,transparent,rgba(255,255,255,0.6),transparent)] opacity-70" />
 
                 <div className="relative z-10 flex h-full flex-col">
                   <div className="flex items-start justify-between gap-4">
-                    <span className="text-xl font-bold tracking-[0.16em] text-[#fff7e7]">{service.number}</span>
+                    <span className="text-xl font-bold tracking-[0.16em] text-[#2a1712]">{service.number}</span>
                     <span
                       className="mt-1 h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: service.accent, boxShadow: `0 0 18px ${service.accent}` }}
@@ -177,11 +177,11 @@ export function Services() {
                   </motion.div>
 
                   <div className="mt-4">
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#f8efde]/44">{service.eyebrow}</p>
-                    <h3 className="mt-4 font-display text-[clamp(1.8rem,2vw,2.45rem)] font-bold leading-[0.94] tracking-[-0.05em] text-[#fff7e7]">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#8d7b70]">{service.eyebrow}</p>
+                    <h3 className="mt-4 font-display text-[clamp(1.8rem,2vw,2.45rem)] font-bold leading-[0.94] tracking-[-0.05em] text-[#211713]">
                       {service.title}
                     </h3>
-                    <p className="mt-5 text-sm leading-7 text-[#f8efde]/72 md:text-[0.98rem]">
+                    <p className="mt-5 text-sm leading-7 text-[#5f5048] md:text-[0.98rem]">
                       {service.description}
                     </p>
                   </div>
@@ -189,7 +189,7 @@ export function Services() {
                   <div className="mt-auto pt-8">
                     <Link
                       href={service.href}
-                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#fff7e7] transition group-hover:translate-x-1"
+                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#211713] transition group-hover:translate-x-1"
                     >
                       Open page
                       <span className="text-sm">→</span>
