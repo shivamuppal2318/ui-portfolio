@@ -23,7 +23,7 @@ export function Header() {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-40 bg-transparent transition-all duration-500 py-4 md:py-5"
+        className="fixed inset-x-0 top-0 z-40 bg-transparent py-4 transition-all duration-500 mix-blend-difference md:py-5"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 2.2 }}
@@ -32,7 +32,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 md:gap-3 group hover:opacity-70 transition-opacity">
             <Logo3D width={44} autoRotate={false} className="shrink-0" />
-            <span className="hidden sm:inline font-display font-bold text-sm md:text-base text-[#211713]/90 group-hover:text-[#211713] transition-colors">
+            <span className="hidden sm:inline font-display font-bold text-sm md:text-base text-[#fff8ef] transition-colors">
               ANTIAGENCY
             </span>
           </Link>
@@ -43,7 +43,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={resolveHref(link.href)}
-                className="px-3 lg:px-4 py-2 text-xs lg:text-sm text-[#6f625a] hover:text-[#211713] transition-colors"
+                className="px-3 lg:px-4 py-2 text-xs lg:text-sm text-[#fff8ef] transition-colors"
               >
                 {link.label}
               </Link>
@@ -53,7 +53,7 @@ export function Header() {
           {/* Menu Button (Oryzo style) */}
           <motion.button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="hidden md:flex w-14 h-14 rounded-full border-2 border-dashed border-[#211713]/45 items-center justify-center text-[#211713] hover:border-[#211713] transition-all hover:bg-[#211713]/5"
+            className="hidden md:flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-[#fff8ef]/55 text-[#fff8ef] transition-all hover:bg-white/10"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -63,7 +63,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <motion.button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden w-12 h-12 rounded-full border-2 border-dashed border-[#211713]/45 flex items-center justify-center text-[#211713] hover:border-[#211713] transition-all"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-[#fff8ef]/55 text-[#fff8ef] transition-all hover:bg-white/10 md:hidden"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >

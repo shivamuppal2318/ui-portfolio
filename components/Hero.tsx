@@ -1,212 +1,257 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useRef, useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { Logo3D } from "./Logo3D";
-import { CharacterReveal } from "./CharacterReveal";
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+function RevealWords({ text, delay = 0 }: { text: string; delay?: number }) {
+  return (
+    <span className="block">
+      {text.split(" ").map((word, index) => (
+        <motion.span
+          key={`${word}-${index}`}
+          initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.8, delay: delay + index * 0.05, ease: EASE }}
+          className="mr-[0.18em] inline-block"
+        >
+          {word}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
+
+  const { scrollYProgress: rawProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end center"],
+    offset: ["start start", "end end"],
   });
+  const progress = useSpring(rawProgress, { stiffness: 72, damping: 22, mass: 0.32 });
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const smoothMouseX = useSpring(mouseX, { stiffness: 90, damping: 20, mass: 0.6 });
-  const smoothMouseY = useSpring(mouseY, { stiffness: 90, damping: 20, mass: 0.6 });
+  const smoothMouseX = useSpring(mouseX, { stiffness: 70, damping: 20, mass: 0.6 });
+  const smoothMouseY = useSpring(mouseY, { stiffness: 70, damping: 20, mass: 0.6 });
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!containerRef.current || prefersReducedMotion) {
-        return;
-      }
-
-      const rect = containerRef.current.getBoundingClientRect();
-      mouseX.set((e.clientX - rect.left - rect.width / 2) * 0.035);
-      mouseY.set((e.clientY - rect.top - rect.height / 2) * 0.03);
+    const handleMouseMove = (event: MouseEvent) => {
+      if (!stageRef.current || prefersReducedMotion) return;
+      const rect = stageRef.current.getBoundingClientRect();
+      mouseX.set((event.clientX - rect.left - rect.width / 2) * 0.018);
+      mouseY.set((event.clientY - rect.top - rect.height / 2) * 0.018);
     };
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY, prefersReducedMotion]);
 
-  const portalScale = useTransform(scrollYProgress, [0, 0.25, 0.7, 1], [0.82, 1, 1.08, 0.92]);
-  const portalOpacity = useTransform(scrollYProgress, [0, 0.08, 0.78, 1], [0.2, 1, 1, 0.24]);
-  const portalRotateX = useTransform(scrollYProgress, [0, 0.15, 0.8, 1], [22, 0, 0, 16]);
-  const indicatorOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-  const haloOpacity = useTransform(scrollYProgress, [0, 0.2, 0.55], [0.35, 0.55, 0]);
-  const haloScale = useTransform(scrollYProgress, [0, 0.6], [0.9, 1.18]);
-  const logoWrapperOpacity = useTransform(scrollYProgress, [0, 0.2, 0.72, 1], [0.58, 0.74, 0.74, 0.28]);
-  const logoWrapperScale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.96, 1.08, 1.24, 1.36]);
-  const logoWrapperRotateX = useTransform(scrollYProgress, [0, 0.45, 1], [2, 8, 12]);
+  const introOpacity = useTransform(progress, [0, 0.05, 0.2, 0.29], [0, 1, 1, 0]);
+  const introLeftX = useTransform(progress, [0, 0.12, 0.29], [-24, 0, -70]);
+  const introRightX = useTransform(progress, [0, 0.12, 0.29], [24, 0, 70]);
+
+  const freeLogoOpacity = useTransform(progress, [0, 0.04, 0.2, 0.32], [0, 1, 1, 0]);
+  const freeLogoScale = useTransform(progress, [0, 0.14, 0.3], [0.82, 1, 0.58]);
+  const freeLogoY = useTransform(progress, [0, 0.18, 0.31], [28, 0, -90]);
+  const freeLogoRotate = useTransform(progress, [0, 0.16, 0.3], [-5, 5, 16]);
+
+  const poweredOpacity = useTransform(progress, [0.2, 0.29, 0.57, 0.68], [0, 1, 1, 0]);
+  const poweredY = useTransform(progress, [0.2, 0.32, 0.66], [34, 0, -34]);
+  const poweredBlur = useTransform(progress, [0.2, 0.29, 0.6, 0.68], ["blur(14px)", "blur(0px)", "blur(0px)", "blur(12px)"]);
+
+  const handOpacity = useTransform(progress, [0.22, 0.31, 0.72, 0.84], [0, 1, 1, 0]);
+  const handY = useTransform(progress, [0.22, 0.38, 0.62, 0.84], [250, 56, 20, -90]);
+  const handScale = useTransform(progress, [0.22, 0.42, 0.66, 0.84], [0.76, 0.96, 1.04, 0.72]);
+  const handRotate = useTransform(progress, [0.22, 0.42, 0.65, 0.84], [-6, 0, 2, -8]);
+
+  const glowOpacity = useTransform(progress, [0.32, 0.44, 0.58, 0.7], [0, 0.2, 0.9, 0]);
+  const glowScale = useTransform(progress, [0.32, 0.56, 0.7], [0.8, 1.08, 1.2]);
+
+  const productOpacity = useTransform(progress, [0.68, 0.77, 0.96, 1], [0, 1, 1, 0.7]);
+  const productScale = useTransform(progress, [0.68, 0.82, 1], [0.72, 1, 1.04]);
+  const productRotateY = useTransform(progress, [0.68, 0.84, 1], [-26, 0, 8]);
+  const productY = useTransform(progress, [0.68, 0.8, 0.92, 1], [110, -18, -62, -78]);
+  const frameRotate = useTransform(progress, [0.72, 1], [0, 24]);
+
+  const finalCopyOpacity = useTransform(progress, [0.72, 0.8, 0.98], [0, 1, 1]);
+  const finalCopyX = useTransform(progress, [0.72, 0.84], [-28, 0]);
+  const creamOverlayOpacity = useTransform(progress, [0.94, 1], [0, 1]);
+  const scrollOpacity = useTransform(progress, [0, 0.12], [1, 0]);
 
   return (
-    <section id="top" ref={ref} className="relative h-[250vh]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#fff8ef] perspective">
+    <section id="top" ref={ref} className="relative h-[420vh] bg-[#130d0b]">
+      <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden bg-[#130d0b] text-[#f6eadc]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_82%,rgba(155,74,34,0.32),transparent_34%),radial-gradient(circle_at_51%_46%,rgba(83,35,23,0.35),transparent_32%),linear-gradient(90deg,#1b110e_0%,#120c0b_50%,#140d0c_100%)]" />
+
         <motion.div
-          style={{
-            background: "radial-gradient(circle, rgba(238,43,58,0.08) 0%, rgba(255,248,239,0.28) 58%, rgba(236,218,202,0.72) 100%)",
-          }}
-          className="absolute inset-0 pointer-events-none z-0"
+          style={{ opacity: glowOpacity, scale: glowScale }}
+          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_56%,rgba(255,82,154,0.34),transparent_30%),radial-gradient(circle_at_8%_40%,rgba(69,230,255,0.2),transparent_26%),radial-gradient(circle_at_96%_28%,rgba(244,32,255,0.26),transparent_28%)] blur-2xl"
         />
 
-        <div className="absolute inset-0 opacity-30 pointer-events-none z-0">
-          <div className="spotlight spotlight-hero" />
-        </div>
-
-        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-          <motion.div
-            className="absolute h-72 w-72 rounded-full md:h-80 md:w-80"
-            style={{
-              left: "-6rem",
-              top: "16%",
-              background: "radial-gradient(circle at 30% 30%, rgba(255,255,255,0.42), rgba(246,223,214,0.12) 48%, rgba(177,93,73,0.18) 100%)",
-              boxShadow: "inset -24px -24px 72px rgba(98,49,36,0.18), inset 24px 24px 48px rgba(255,255,255,0.36), 0 40px 90px rgba(180,108,86,0.12)",
-              border: "1px solid rgba(255,255,255,0.58)",
-            }}
-            animate={prefersReducedMotion ? undefined : { y: [0, 25, 0], scale: [1, 1.08, 1] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          />
-
-          <motion.div
-            className="absolute h-80 w-80 rounded-full md:h-96 md:w-96"
-            style={{
-              right: "-7rem",
-              top: "12%",
-              background: "radial-gradient(circle at 38% 35%, rgba(255,255,255,0.48), rgba(248,231,223,0.1) 44%, rgba(164,81,68,0.16) 100%)",
-              boxShadow: "inset -30px -30px 80px rgba(98,49,36,0.14), inset 28px 28px 60px rgba(255,255,255,0.28), 0 42px 90px rgba(187,93,76,0.1)",
-              border: "1px solid rgba(255,255,255,0.52)",
-            }}
-            animate={prefersReducedMotion ? undefined : { y: [0, -30, 0], scale: [1, 1.05, 1] }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-          />
-
-          <motion.div
-            className="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ee2b3a]/12"
-            style={{ opacity: haloOpacity, scale: haloScale }}
-          />
-          <motion.div
-            className="absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#211713]/6"
-            style={{ opacity: useTransform(scrollYProgress, [0, 0.25, 0.55], [0.1, 0.24, 0]), scale: useTransform(scrollYProgress, [0, 0.65], [0.82, 1.12]) }}
-          />
-        </div>
+        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.3)_1px,transparent_1px)] [background-size:8vw_8vw]" />
 
         <motion.div
-          style={{ scale: portalScale, opacity: portalOpacity, rotateX: portalRotateX, perspective: 1200 }}
-          className="absolute inset-0 pointer-events-none will-change-transform z-10"
+          style={{ opacity: introOpacity, x: introLeftX }}
+          className="absolute left-[4vw] top-[51%] z-20 hidden max-w-[19rem] -translate-y-1/2 lg:block xl:left-[5vw] xl:max-w-[21rem]"
         >
-          <motion.div style={{ opacity: portalOpacity }} className="absolute inset-0 bg-gradient-to-b from-red-500/10 via-transparent to-orange-300/20 blur-2xl pointer-events-none" />
-
-          {/* Tunnel vortex effect */}
-          <motion.div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              opacity: useTransform(scrollYProgress, [0, 0.5], [0, 0.3]),
-              background: 'radial-gradient(circle, transparent 30%, rgba(0,0,0,0.4) 100%)',
-            }}
-          />
+          <div className="mb-8 flex items-center gap-3 text-[0.6rem] font-semibold uppercase tracking-[0.32em] text-[#c9ac9c]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#d45536]" />
+            Brand Systems / 01
+          </div>
+          <div className="font-display text-[clamp(3.2rem,5.1vw,5.8rem)] font-bold leading-[0.88] tracking-[-0.065em]">
+            <RevealWords text="We don't" delay={0.15} />
+            <RevealWords text="just" delay={0.28} />
+            <RevealWords text="market." delay={0.41} />
+          </div>
+          <div className="mt-8 h-px w-28 bg-[#d45536]/70" />
         </motion.div>
 
-        <div ref={containerRef} className="relative z-20 h-full w-full overflow-hidden">
-          <motion.div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20" style={{ opacity: logoWrapperOpacity }}>
-            <motion.div
-              style={{ 
-                scale: logoWrapperScale,
-                rotateX: logoWrapperRotateX,
-                x: useTransform(smoothMouseX, (value) => value * 0.34 + 296),
-                y: useTransform(smoothMouseY, (value) => value * 0.34 + 22),
-              }}
-              className="relative hidden transform-gpu group pointer-events-auto lg:block"
-            >
-              <motion.div
-                animate={prefersReducedMotion ? undefined : { y: [0, 15, 0], rotateZ: [0, -1.5, 0, 1.5, 0] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Logo3D width={820} height={820} variant="hero" autoRotate={true} />
-              </motion.div>
-            </motion.div>
-          </motion.div>
-
-          <div className="relative z-10 flex h-full flex-col items-center justify-start px-5 pb-10 pt-28 pointer-events-none md:px-8 md:pb-14 md:pt-32">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="grid w-full max-w-7xl items-start gap-8 lg:pt-8 lg:grid-cols-[minmax(0,1.04fr)_minmax(420px,0.96fr)] lg:gap-6"
-            >
-                <div className="flex max-w-[44rem] flex-col items-start gap-5 md:gap-7">
-                  <div className="rounded-full border border-[#211713]/8 bg-white/35 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#7a6b63] backdrop-blur-md">
-                    ANTI-AGENCY | BRAND-BUILDING PARTNER
-                  </div>
-
-                  <h1 className="max-w-[10.6ch] font-display text-[clamp(3rem,6.2vw,6.6rem)] font-bold leading-[0.9] tracking-[-0.075em] text-[#211713] md:max-w-[11.4ch]">
-                    <div className="block text-[#3a2e29]">
-                      <CharacterReveal delay={0} staggerDelay={0.03} className="block">
-                        We don&apos;t
-                      </CharacterReveal>
-                    </div>
-                    <div className="block">
-                      <CharacterReveal delay={0.15} staggerDelay={0.03} className="block">
-                        market brands.
-                      </CharacterReveal>
-                    </div>
-                    <div className="mt-1 block text-[#9f221d]">
-                      <CharacterReveal delay={0.3} staggerDelay={0.03} className="block">
-                        We build them.
-                      </CharacterReveal>
-                    </div>
-                  </h1>
-
-                  <p className="max-w-[36rem] text-[1.02rem] leading-8 text-[#655750] md:text-[1.08rem]">
-                    At Anti-Agency, we shape identity, sharpen market presence, and build scalable systems that keep brands clear, consistent, and ready for long-term growth.
-                  </p>
-
-                  <div className="mt-3 flex flex-col gap-4 pointer-events-auto sm:flex-row">
-                    <motion.button className="rounded-full bg-[#211713] px-10 py-4 font-display text-sm font-semibold text-[#fff8ef] shadow-lg transition-all hover:bg-[#34241e] hover:shadow-xl md:px-12 md:py-5 md:text-base" whileHover={{ scale: 1.04, y: -3 }} whileTap={{ scale: 0.97 }}>
-                      START A PROJECT
-                    </motion.button>
-                    <motion.button className="rounded-full border border-[#211713]/16 bg-white/40 px-10 py-4 font-display text-sm font-semibold text-[#211713] shadow-[0_20px_45px_rgba(80,51,40,0.07)] transition-all backdrop-blur-xl hover:bg-white/60 md:px-12 md:py-5 md:text-base" whileHover={{ scale: 1.04, y: -3, borderColor: "rgba(238, 43, 58, 0.35)" }} whileTap={{ scale: 0.97 }}>
-                      EXPLORE THE LOOP
-                    </motion.button>
-                  </div>
-                </div>
-
-                <div className="relative hidden h-[36rem] overflow-hidden rounded-[2.8rem] border border-white/45 bg-[radial-gradient(circle_at_50%_42%,rgba(255,233,229,0.72),rgba(255,245,239,0.18)_55%,transparent_100%)] shadow-[0_40px_120px_rgba(122,73,57,0.08)] lg:block">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(238,43,58,0.2),transparent_36%),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.28),transparent_62%)]" />
-                  <div className="absolute inset-x-8 top-8 flex items-center justify-between text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-[#8b6d61]">
-                    <span>Brand System</span>
-                    <span>Loop Active</span>
-                  </div>
-                  <div className="absolute inset-x-8 bottom-8 grid grid-cols-2 gap-4 text-[#5d4f48]">
-                    <div className="rounded-[1.4rem] border border-white/55 bg-white/34 p-5 shadow-[0_18px_40px_rgba(100,60,46,0.05)] backdrop-blur-xl">
-                      <div className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#8d7b70]">Positioning</div>
-                      <p className="mt-3 text-sm leading-6">Sharper identity, stronger presence, cleaner digital systems.</p>
-                    </div>
-                    <div className="rounded-[1.4rem] border border-white/55 bg-white/34 p-5 shadow-[0_18px_40px_rgba(100,60,46,0.05)] backdrop-blur-xl">
-                      <div className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#8d7b70]">Execution</div>
-                      <p className="mt-3 text-sm leading-6">Strategy, websites, content, and AI workflows moving together.</p>
-                    </div>
-                  </div>
-                  <div className="absolute left-9 top-24 h-2 w-2 rounded-full bg-[#ff938e]" />
-                  <div className="absolute right-10 top-28 h-3 w-3 rounded-full border border-[#ef8f82]/55 bg-white/55" />
-                </div>
-              </motion.div>
-
-              <motion.div
-                style={{ opacity: indicatorOpacity }}
-                className="absolute bottom-12 flex flex-col items-center gap-2 text-xs text-[#6f625a] pointer-events-none md:bottom-20 md:text-sm"
-              >
-                <span className="tracking-wider">SCROLL TO ENTER</span>
-                <motion.svg width="20" height="30" viewBox="0 0 20 30" fill="none" animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }}>
-                  <path d="M10 2v18M5 20l5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </motion.svg>
-              </motion.div>
+        <motion.div
+          style={{ opacity: introOpacity, x: introRightX }}
+          className="absolute right-[3vw] top-[46%] z-30 hidden max-w-[18rem] -translate-y-1/2 lg:block xl:right-[5vw] xl:max-w-[21rem]"
+        >
+          <div className="mb-8 text-[0.6rem] font-semibold uppercase tracking-[0.32em] text-[#d45536]">
+            Anti-Agency / Adaptive
           </div>
-        </div>
+          <div className="font-display text-[clamp(2.4rem,3.6vw,4rem)] font-bold leading-[0.9] tracking-[-0.065em] text-[#d95a3a]">
+            <RevealWords text="We build" delay={0.28} />
+            <RevealWords text="systems" delay={0.41} />
+            <RevealWords text="that adapt." delay={0.54} />
+          </div>
+          <p className="mt-8 max-w-[20rem] border-l border-[#d45536]/45 pl-5 text-[0.98rem] leading-7 text-[#d8c7bb]">
+            Strategy, identity, digital products, and AI workflows operating as one repeatable brand system.
+          </p>
+        </motion.div>
+
+        <motion.div
+          style={{
+            opacity: freeLogoOpacity,
+            scale: freeLogoScale,
+            y: freeLogoY,
+            rotateZ: freeLogoRotate,
+            x: useTransform(smoothMouseX, (value) => value * 0.32),
+          }}
+          className="absolute left-[52%] top-[52%] z-20 -translate-x-1/2 -translate-y-1/2"
+        >
+          <div className="absolute inset-[-30%] rounded-full bg-[radial-gradient(circle,rgba(212,84,54,0.34),transparent_66%)] blur-3xl" />
+          <div className="absolute left-1/2 top-1/2 h-[29rem] w-[29rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/12" />
+          <Logo3D width={520} height={390} variant="hero" autoRotate />
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: poweredOpacity, y: poweredY, filter: poweredBlur }}
+          className="absolute inset-x-0 top-[13%] z-30 text-center"
+        >
+          <h2 className="font-display text-[clamp(4rem,9vw,9rem)] font-medium leading-none tracking-[-0.07em] text-[#f6eadc]">
+            Powered by AI<sup className="align-top text-[0.38em]">*</sup>
+          </h2>
+          <div className="mt-2 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#d45536]">ANTI-01</div>
+        </motion.div>
+
+        <motion.div
+          style={{
+            opacity: handOpacity,
+            y: handY,
+            scale: handScale,
+            rotateZ: handRotate,
+            x: useTransform(smoothMouseX, (value) => value * 0.16),
+          }}
+          className="absolute bottom-[-12rem] left-1/2 z-20 w-[38rem] -translate-x-1/2 md:bottom-[-15rem] md:w-[50rem]"
+        >
+          <Image
+            src="/hand-disc-cutout.png"
+            alt=""
+            width={787}
+            height={762}
+            priority
+            className="h-auto w-full select-none"
+          />
+
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: poweredOpacity }}
+          className="absolute bottom-[12%] left-[9%] z-30 hidden text-center text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-[#bda497] md:block"
+        >
+          <div className="mb-4 text-2xl font-light">♧</div>
+          Move over the object
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: poweredOpacity }}
+          className="absolute bottom-[13%] right-[8%] z-30 hidden max-w-[18rem] font-display text-[1.15rem] font-bold uppercase leading-[1.05] text-[#f6eadc] md:block"
+        >
+          AI fills in the gaps.
+          <br />
+          We keep the brand human.
+        </motion.div>
+
+        <motion.div
+          style={{
+            opacity: productOpacity,
+            scale: productScale,
+            y: productY,
+            rotateY: productRotateY,
+            x: useTransform(smoothMouseX, (value) => value * 0.22),
+          }}
+          className="absolute left-[68%] top-[54%] z-30 flex h-[22rem] w-[22rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center md:h-[29rem] md:w-[29rem] lg:left-[67%] lg:top-[52%]"
+        >
+          <motion.div
+            style={{ rotate: frameRotate }}
+            className="absolute inset-0 rounded-full border border-dashed border-white/18"
+          />
+          <div className="absolute inset-[10%] rounded-full border border-white/10" />
+          <div className="absolute left-1/2 top-[-16%] h-[25%] border-l border-dashed border-white/18" />
+          <div className="absolute bottom-[-16%] left-1/2 h-[25%] border-l border-dashed border-white/18" />
+          <div className="absolute left-[-16%] top-1/2 w-[25%] border-t border-dashed border-white/18" />
+          <div className="absolute right-[-16%] top-1/2 w-[25%] border-t border-dashed border-white/18" />
+
+          <div className="relative flex h-[68%] w-[68%] items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(212,84,54,0.2),rgba(57,24,16,0.8)_68%)] shadow-[0_28px_70px_rgba(0,0,0,0.4)]">
+            <Logo3D width={350} height={245} variant="hero" autoRotate />
+          </div>
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: finalCopyOpacity, x: finalCopyX }}
+          className="absolute left-[6vw] top-1/2 z-30 hidden -translate-y-1/2 lg:block"
+        >
+          <div className="text-[0.62rem] font-semibold uppercase tracking-[0.3em] text-[#c5a99a]">So portable,</div>
+          <div className="mt-4 font-display text-[clamp(3rem,5vw,5.4rem)] font-bold leading-[0.9] tracking-[-0.06em]">
+            One system.
+            <br />
+            Every surface.
+          </div>
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: finalCopyOpacity }}
+          className="absolute bottom-[6%] left-[68%] z-30 -translate-x-1/2 text-[0.58rem] font-semibold uppercase tracking-[0.26em] text-[#bda497] lg:left-[67%]"
+        >
+          Scroll to continue
+        </motion.div>
+
+        <motion.div style={{ opacity: scrollOpacity }} className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 items-center gap-4 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-[#a88f81]">
+          <motion.span
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-lg text-[#f6eadc]"
+            animate={prefersReducedMotion ? undefined : { y: [0, 5, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            ↓
+          </motion.span>
+          Scroll to explore
+        </motion.div>
+
+        <motion.div
+          style={{ opacity: creamOverlayOpacity }}
+          className="pointer-events-none absolute inset-0 z-40 bg-[linear-gradient(180deg,rgba(255,248,239,0)_0%,rgba(255,248,239,0.35)_45%,#fff8ef_100%)]"
+        />
       </div>
     </section>
   );
